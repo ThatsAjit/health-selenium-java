@@ -6,6 +6,7 @@ import com.cura.pages.AppointmentPage;
 import com.cura.pages.HistoryPage;
 import com.cura.pages.HomePage;
 import com.cura.pages.LoginPage;
+import com.cura.pages.ProfilePage;
 import com.cura.pages.SideMenu;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -71,6 +72,7 @@ public class LoginSteps {
             case "History" -> ctx.setHistory(new HistoryPage(ctx.driver()).waitForLoad());
             case "Logout", "Home" -> ctx.setHome(new HomePage(ctx.driver()).waitForLoad());
             case "Login" -> ctx.setLogin(new LoginPage(ctx.driver()).waitForLoad());
+            case "Profile" -> new ProfilePage(ctx.driver()).waitForLoad();
             default -> throw new IllegalArgumentException("Unknown menu link: " + link);
         }
     }

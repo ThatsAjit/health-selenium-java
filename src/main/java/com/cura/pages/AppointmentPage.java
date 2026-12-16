@@ -80,4 +80,27 @@ public class AppointmentPage extends BasePage {
         clickBook();
         return new ConfirmationPage(driver).waitForLoad();
     }
+
+    /** The facility currently selected in the dropdown. */
+    public String selectedFacility() {
+        return new Select(waitForVisible(FACILITY)).getFirstSelectedOption().getText().trim();
+    }
+
+    public boolean isReadmissionApplied() {
+        return waitForVisible(READMISSION).isSelected();
+    }
+
+    /** Medicare, Medicaid or None, whichever radio button is selected. */
+    public String selectedProgram() {
+        for (String program : List.of("Medicare", "Medicaid", "None")) {
+            if (driver.findElement(By.id("radio_program_" + program.toLowerCase())).isSelected()) {
+                return program;
+            }
+        }
+        return "";
+    }
+
+    public String comment() {
+        return waitForVisible(COMMENT).getDomProperty("value").trim();
+    }
 }

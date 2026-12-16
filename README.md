@@ -28,7 +28,7 @@ Known quirks:
   (`BasePage.jsClick` / `jsSetValue`). `element.click()` on the submit button still runs the browser's
   required-field validation, so the "visit date is required" scenario remains meaningful.
 
-## Features and scenarios (12)
+## Features and scenarios (17)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -44,6 +44,11 @@ Known quirks:
 | history (`@history`) | A fresh session has no appointment history |
 | history | A booked appointment appears in the history |
 | history | Several bookings are listed in order |
+| navigation (`@navigation`) | A logged-in patient sees Home, History, Profile and Logout in the menu |
+| navigation | A visitor sees only Home and Login in the menu |
+| navigation | The profile page is still under construction |
+| navigation | Going Home from the menu keeps the session, so Make Appointment shows the form instead of the login |
+| navigation | A fresh appointment form has the default values |
 
 ## Running
 
@@ -83,13 +88,13 @@ src/main/java/com/cura/
   config/ConfigReader.java          settings with property/env overrides
   driver/DriverFactory.java         thread-safe WebDriver per scenario
   pages/                            BasePage, HomePage, LoginPage, AppointmentPage,
-                                    ConfirmationPage, HistoryPage, SideMenu
+                                    ConfirmationPage, HistoryPage, ProfilePage, SideMenu
 src/test/java/com/cura/bdd/
   runners/TestRunner.java           Cucumber + TestNG entry point, report plugins
   hooks/Hooks.java                  browser per scenario, screenshot on failure
   context/ScenarioContext.java      state shared between steps
-  steps/                            LoginSteps, AppointmentSteps, HistorySteps
+  steps/                            LoginSteps, AppointmentSteps, HistorySteps, NavigationSteps
 src/test/resources/
-  features/                         login, appointment, history
+  features/                         login, appointment, history, navigation
   config.properties
 ```
