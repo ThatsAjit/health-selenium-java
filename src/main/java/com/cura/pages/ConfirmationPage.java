@@ -7,6 +7,7 @@ import org.openqa.selenium.WebDriver;
 public class ConfirmationPage extends BasePage {
 
     private static final By TITLE = By.xpath("//h2[normalize-space()='Appointment Confirmation']");
+    private static final By NOTICE = By.cssSelector("#summary p.lead");
     private static final By GO_HOME = By.xpath("//a[normalize-space()='Go to Homepage']");
 
     public ConfirmationPage(WebDriver driver) {
@@ -20,6 +21,11 @@ public class ConfirmationPage extends BasePage {
 
     public boolean isDisplayed() {
         return !driver.findElements(TITLE).isEmpty();
+    }
+
+    /** The lead paragraph under the confirmation heading. */
+    public String notice() {
+        return text(NOTICE);
     }
 
     /** facility, hospital_readmission, program, visit_date or comment. */

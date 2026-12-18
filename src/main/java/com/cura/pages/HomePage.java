@@ -27,6 +27,20 @@ public class HomePage extends BasePage {
         return !driver.findElements(MAKE_APPOINTMENT).isEmpty() && driver.findElement(MAKE_APPOINTMENT).isDisplayed();
     }
 
+    public String pageTitle() {
+        return driver.getTitle().trim();
+    }
+
+    /** The big heading in the hero banner. */
+    public String heroHeading() {
+        return text(By.tagName("h1"));
+    }
+
+    /** The tagline under the hero heading. */
+    public String heroTagline() {
+        return text(By.tagName("h3"));
+    }
+
     /** Clicking Make Appointment opens the login page when logged out, or the appointment form when logged in. */
     public void clickMakeAppointment() {
         jsClick(MAKE_APPOINTMENT);

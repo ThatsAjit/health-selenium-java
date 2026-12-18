@@ -11,6 +11,8 @@ public class LoginPage extends BasePage {
     private static final By LOGIN = By.id("btn-login");
     private static final By ERROR = By.cssSelector("p.text-danger");
     private static final By HINT = By.xpath("//p[contains(normalize-space(),'Please login to make appointment')]");
+    private static final By DEMO_USERNAME = By.cssSelector("input[aria-describedby='demo_username_label']");
+    private static final By DEMO_PASSWORD = By.cssSelector("input[aria-describedby='demo_password_label']");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -27,6 +29,20 @@ public class LoginPage extends BasePage {
 
     public String hint() {
         return text(HINT);
+    }
+
+    /** The demo username printed in the read-only "Demo account" block. */
+    public String demoUsername() {
+        return waitForVisible(DEMO_USERNAME).getDomProperty("value").trim();
+    }
+
+    public String demoPassword() {
+        return waitForVisible(DEMO_PASSWORD).getDomProperty("value").trim();
+    }
+
+    public boolean areDemoFieldsReadOnly() {
+        return waitForVisible(DEMO_USERNAME).getDomAttribute("readonly") != null
+                && waitForVisible(DEMO_PASSWORD).getDomAttribute("readonly") != null;
     }
 
     /** Submits the form; the caller decides whether to expect the appointment page or an error. */

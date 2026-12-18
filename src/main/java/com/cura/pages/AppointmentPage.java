@@ -16,6 +16,7 @@ public class AppointmentPage extends BasePage {
     private static final By VISIT_DATE = By.id("txt_visit_date");
     private static final By COMMENT = By.id("txt_comment");
     private static final By BOOK = By.id("btn-book-appointment");
+    private static final By DATE_PICKER = By.cssSelector("div.datepicker");
 
     public AppointmentPage(WebDriver driver) {
         super(driver);
@@ -63,6 +64,23 @@ public class AppointmentPage extends BasePage {
                 "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', {bubbles: true}));",
                 input, ddMMyyyy);
         return this;
+    }
+
+    /** The Bootstrap date picker opens on focus, so the field is focused through JavaScript rather than clicked. */
+    public AppointmentPage openDatePicker() {
+        WebElement input = waitForVisible(VISIT_DATE);
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].focus(); arguments[0].dispatchEvent(new Event('focus'));", input);
+        return this;
+    }
+
+    public boolean isDatePickerShown() {
+        try {
+            return new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(5))
+                    .until(d -> d.findElements(DATE_PICKER).stream().anyMatch(WebElement::isDisplayed));
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return false;
+        }
     }
 
     public AppointmentPage setComment(String comment) {
